@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="Página de Sola no Arquivo de JK.">
+  <title>Sola | Arquivo de JK</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="wiki-body wiki-body--sola">
+  <div class="atmosphere" aria-hidden="true"></div>
+  <canvas id="ashCanvas" class="ash-canvas" aria-hidden="true"></canvas>
+
+  <main class="wiki-shell">
+    <header class="wiki-header">
+      <a class="wiki-wordmark" href="index.html" aria-label="Arquivo de JK, voltar ao menu">
+        <span class="wiki-wordmark-mark" aria-hidden="true">JK</span>
+        <span>Arquivo de JK</span>
+      </a>
+      <a class="wiki-back-link" href="index.html"><span aria-hidden="true">←</span> Voltar às nações</a>
+    </header>
+
+    <article class="wiki-summary" aria-labelledby="page-title">
+      <figure class="wiki-cover">
+        <img src="../img/SOLA.png" alt="Imagem de Sola.">
+        <figcaption><h1 id="page-title">Sola</h1></figcaption>
+      </figure>
+
+      <div class="wiki-story">
+        <div class="wiki-tabs" role="tablist" aria-label="Tópicos sobre Sola" aria-orientation="horizontal">
+          <button class="wiki-tab" id="tab-funcionamento" type="button" role="tab" aria-selected="true" aria-controls="panel-funcionamento" tabindex="0">Como é</button>
+          <button class="wiki-tab" id="tab-especialidades" type="button" role="tab" aria-selected="false" aria-controls="panel-especialidades" tabindex="-1">Especialidades</button>
+          <button class="wiki-tab" id="tab-moradores" type="button" role="tab" aria-selected="false" aria-controls="panel-moradores" tabindex="-1">Seus moradores</button>
+          <button class="wiki-tab" id="tab-relacoes" type="button" role="tab" aria-selected="false" aria-controls="panel-relacoes" tabindex="-1">Relações diplomáticas</button>
+          <button class="wiki-tab" id="tab-ideais" type="button" role="tab" aria-selected="false" aria-controls="panel-ideais" tabindex="-1">Seus ideais</button>
+        </div>
+        <section class="wiki-topic-panel" id="panel-funcionamento" role="tabpanel" aria-labelledby="tab-funcionamento" tabindex="0"></section>
+        <section class="wiki-topic-panel" id="panel-especialidades" role="tabpanel" aria-labelledby="tab-especialidades" tabindex="0" hidden></section>
+        <section class="wiki-topic-panel" id="panel-moradores" role="tabpanel" aria-labelledby="tab-moradores" tabindex="0" hidden></section>
+        <section class="wiki-topic-panel" id="panel-relacoes" role="tabpanel" aria-labelledby="tab-relacoes" tabindex="0" hidden></section>
+        <section class="wiki-topic-panel" id="panel-ideais" role="tabpanel" aria-labelledby="tab-ideais" tabindex="0" hidden></section>
+      </div>
+    </article>
+  </main>
+
+  <script src="../js/ash.js"></script>
+  <script src="../js/wiki-topics.js"></script>
+  <script src="../js/wiki-parallax.js"></script>
+  <script src="../js/page-transition.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "cinzas-ao-vento",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site local com efeitos de cinzas e páginas sequenciais",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "nodemon": "^3.1.14"
+  }
+}
