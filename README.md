@@ -1,3 +1,9 @@
+## Site público
+
+Acesse o site pelo [Arquivo de JK](https://teruel-te.github.io/Nacoes/html/).
+
+O site é publicado pelo GitHub Pages a partir da pasta `public`.
+
 ## 🚀 Como executar o projeto
 
 Para executar a API localmente, siga os passos abaixo.
