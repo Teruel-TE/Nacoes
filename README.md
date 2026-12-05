@@ -51,7 +51,9 @@ npm start
 npm run dev
 ```
 
-> 💡 **Dica:** Utilize o modo de desenvolvimento para trabalhar no projeto, caso o script `dev` esteja configurado no `package.json`.
+Com `npm start`, alterações nos arquivos dentro de `public` recarregam a página aberta automaticamente. Reinicie o servidor uma vez para ativar esse recurso se ele já estava rodando.
+
+> 💡 **Dica:** O modo `dev` também reinicia o servidor quando `server.js` é alterado.
 
 ---
 

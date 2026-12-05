@@ -25,7 +25,13 @@
     window.requestAnimationFrame(updateParallax);
   }
 
+  function cleanupParallax() {
+    window.removeEventListener("scroll", scheduleParallaxUpdate);
+    window.removeEventListener("resize", scheduleParallaxUpdate);
+  }
+
   window.addEventListener("scroll", scheduleParallaxUpdate, { passive: true });
   window.addEventListener("resize", scheduleParallaxUpdate);
+  document.addEventListener("page-content:before-change", cleanupParallax, { once: true });
   scheduleParallaxUpdate();
 })();

@@ -1,3 +1,27 @@
+@property --wiki-glow-one {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(199, 61, 20, .4);
+}
+
+@property --wiki-glow-two {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(156, 56, 27, .26);
+}
+
+@property --wiki-smoke-one {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(180, 174, 166, .16);
+}
+
+@property --wiki-smoke-two {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(95, 91, 87, .09);
+}
+
 :root {
   color-scheme: dark;
   font-family: Arial, Helvetica, sans-serif;
@@ -5,16 +29,103 @@
   color: #f5f1eb;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  --page-content-duration: 380ms;
+  --page-content-out-duration: 260ms;
+  --page-background-duration: 1100ms;
 }
 
-body > :not(.atmosphere):not(.ash-canvas) {
+.menu,
+.wiki-shell {
+  view-transition-name: page-content;
+  opacity: 1;
+  transition: opacity var(--page-content-duration) ease;
+}
+
+body.is-page-transitioning > .menu,
+body.is-page-transitioning > .wiki-shell {
   opacity: 0;
-  will-change: opacity;
-  transition: opacity .65s ease;
+  pointer-events: none;
+  transition-duration: var(--page-content-out-duration);
 }
 
-html.is-page-visible body > :not(.atmosphere):not(.ash-canvas) { opacity: 1; }
-html.is-page-leaving body > :not(.atmosphere):not(.ash-canvas) { opacity: 0; }
+body::before,
+.atmosphere::before,
+.atmosphere::after {
+  transition: background var(--page-background-duration) ease;
+}
+
+body.is-page-transitioning {
+  transition:
+    --wiki-glow-one var(--page-background-duration) ease,
+    --wiki-glow-two var(--page-background-duration) ease,
+    --wiki-smoke-one var(--page-background-duration) ease,
+    --wiki-smoke-two var(--page-background-duration) ease;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: scene-transition-out 1100ms ease both 260ms;
+}
+
+::view-transition-new(root) {
+  animation: scene-transition-in 1100ms ease both 260ms;
+}
+
+::view-transition-group(page-content) {
+  animation: none;
+}
+
+::view-transition-old(page-content) {
+  animation: content-transition-out 260ms ease both;
+}
+
+::view-transition-new(page-content) {
+  animation: content-transition-in 380ms ease both 1360ms;
+}
+
+@keyframes scene-transition-out {
+  to { opacity: 0; }
+}
+
+@keyframes scene-transition-in {
+  from { opacity: 0; }
+}
+
+@keyframes content-transition-out {
+  to { opacity: 0; }
+}
+
+@keyframes content-transition-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --page-content-duration: 0ms;
+    --page-content-out-duration: 0ms;
+    --page-background-duration: 0ms;
+  }
+
+  .menu,
+  .wiki-shell,
+  body::before,
+  .atmosphere::before,
+  .atmosphere::after {
+    transition: none;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-group(page-content),
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(page-content),
+  ::view-transition-new(page-content) {
+    animation: none !important;
+  }
+}
 
 * { box-sizing: border-box; }
 
@@ -44,14 +155,8 @@ body::before {
   inset: 0;
   opacity: .75;
   background:
-    radial-gradient(ellipse at 74% 100%, rgba(199, 61, 20, .4), transparent 32%),
-    radial-gradient(ellipse at 18% 110%, rgba(156, 56, 27, .26), transparent 36%);
-}
-
-.wiki-body::before {
-  background:
-    radial-gradient(ellipse at 74% 100%, var(--wiki-glow-one), transparent 32%),
-    radial-gradient(ellipse at 18% 110%, var(--wiki-glow-two), transparent 36%);
+    radial-gradient(ellipse at 74% 100%, var(--wiki-glow-one, rgba(199, 61, 20, .4)), transparent 32%),
+    radial-gradient(ellipse at 18% 110%, var(--wiki-glow-two, rgba(156, 56, 27, .26)), transparent 36%);
 }
 
 .atmosphere::before,
@@ -61,14 +166,14 @@ body::before {
   width: 140%;
   height: 75%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(180, 174, 166, .16), rgba(95, 91, 87, .09) 36%, transparent 68%);
+  background: radial-gradient(
+    ellipse,
+    var(--wiki-smoke-one, rgba(180, 174, 166, .16)),
+    var(--wiki-smoke-two, rgba(95, 91, 87, .09)) 36%,
+    transparent 68%
+  );
   filter: blur(35px);
   animation: smoke-rise 32s linear infinite;
-}
-
-.wiki-body .atmosphere::before,
-.wiki-body .atmosphere::after {
-  background: radial-gradient(ellipse, var(--wiki-smoke-one), var(--wiki-smoke-two) 36%, transparent 68%);
 }
 
 .atmosphere::after {
