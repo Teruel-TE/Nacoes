@@ -6,8 +6,10 @@
   let isNavigating = false;
   let queuedNavigation = null;
 
-  const liveReload = new EventSource("/__livereload");
-  liveReload.addEventListener("message", () => window.location.reload());
+  if (["localhost", "127.0.0.1", "::1"].includes(window.location.hostname)) {
+    const liveReload = new EventSource("/__livereload");
+    liveReload.addEventListener("message", () => window.location.reload());
+  }
 
   function wait(duration) {
     return new Promise((resolve) => window.setTimeout(resolve, duration));
